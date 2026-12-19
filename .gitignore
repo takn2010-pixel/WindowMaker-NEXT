@@ -1,0 +1,14 @@
+*.o
+*.lo
+*.la
+.libs/
+.deps/
+Makefile
+Makefile.in
+config.log
+config.status
+libtool
+stamp-h1
+autom4te.cache/
+configure
+aclocal.m4
