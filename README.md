@@ -1,8 +1,8 @@
 # WMfork-NEXT (v1.0.0) 
 
-**WMfork-NEXT** is a customized fork of [Window Maker](https://www.windowmaker.org/) featuring a NeXTSTEP-inspired top status bar, a text-based battery gauge, a power settings menu, and adjusted Dock/Clip layout.
+**WMfork-NEXT** is a customized fork of [Window Maker](https://www.windowmaker.org/) featuring a top status bar, a text-based battery gauge, a power settings menu, and adjusted Dock/Clip layout.
 
-本リポジトリ（**WMfork-NEXT**）は、[Window Maker](https://www.windowmaker.org/) をベースに、NeXTSTEP 風のトップステータスバー、バッテリーのテキストゲージ表示、電源メニュー、Dock / Clip の配置調整を加えたカスタムフォークです。
+本リポジトリ（**WMfork-NEXT**）は、[Window Maker](https://www.windowmaker.org/) をベースに、トップステータスバー、バッテリーのテキストゲージ表示、電源メニュー、Dock / Clip の配置調整を加えたカスタムフォークです。
 
 ---
 
