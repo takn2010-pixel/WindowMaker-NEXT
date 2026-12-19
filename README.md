@@ -1,4 +1,4 @@
-# WMfork-NEXT (v1.0.0)
+# WMfork-NEXT (v1.0.0) 
 
 **WMfork-NEXT** is a customized fork of [Window Maker](https://www.windowmaker.org/) featuring a NeXTSTEP-inspired top status bar, a text-based battery gauge, a power settings menu, and adjusted Dock/Clip layout.
 
@@ -31,6 +31,7 @@
 make -j$(nproc)
 sudo make install
 sudo ldconfig
+```
 
 ----
 
