@@ -18,7 +18,6 @@
   * ステータスバー中央に現在の日時を表示し、タイマーで定期更新します。
 * **Power Settings メニュー**
   * ステータスバー右端に電源メニュー（`Shut Down` / `Restart` / `Suspend` / `Hibernate` / `Hybrid Sleep`）を配置しました。
-  * 環境変数 `WM_POWER_DRYRUN=1` を指定することで、実際の電源操作を行わずに動作確認（ドライラン）ができます。
 * **Dock / Clip の位置補正 (`src/dock.c`)**
   * `wDockCreate()` および `wDockRestoreState()` にて、`WM_DOCK` と `WM_CLIP` の Y 座標が `STATUSBAR_HEIGHT`（28px）未満にならないよう補正し、トップバーと重ならないようにしています。
 
