@@ -51,7 +51,10 @@ sudo ldconfig
 
    * 元の GPLv2 全文は COPYING.GPL2、本フォークの GPLv3.0 全文は LICENSE を参照してください。
 
-（以上追加分）
+---
+
+（以上が追加分。以下は本家Window Maker通り）
+
 ----
 
 
