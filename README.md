@@ -1,11 +1,11 @@
 # WMfork-NEXT
 
 
+<img width="1023" height="766" alt="スクリーンショット_20261220_141343" src="https://github.com/user-attachments/assets/87db473a-0a09-46bf-871a-03952904b927" />
+
+
 
 **WMfork-NEXT** は、超軽量な X11 ウィンドウマネージャである **Window Maker** をベースに、現代のノートPCでも単体で快適に普段使いできるように改造した NeXTSTEP 風デスクトップ環境です。
-
-
-
 本家 Window Maker の圧倒的な軽さ（デバッグシンボル付きバイナリで約 2.9MB）を維持しつつ、トップステータスバー、バッテリー表示、電源管理、ネットワーク管理（Ethernet / Wi-Fi）を標準で統合しています。
 
 
