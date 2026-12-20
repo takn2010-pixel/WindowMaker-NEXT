@@ -31,8 +31,12 @@ typedef struct WStatusBar {
     WScreen *screen_ptr;
     WMHandlerID *timer;
     struct WMenu *power_menu;
+    struct WMenu *net_menu;   /* ← これを追加 */
     int power_btn_x;
     int power_btn_width;
+    /* 右（Power Settings の左隣）：Network ボタン */
+    int net_btn_x;
+    int net_btn_width;
     int battery_pct;
     char time_str[64];
 } WStatusBar;

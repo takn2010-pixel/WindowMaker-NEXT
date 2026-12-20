@@ -1,43 +1,124 @@
-# WMfork-NEXT (v1.0.0) 
+# WMfork-NEXT
 
-**WMfork-NEXT** is a customized fork of [Window Maker](https://www.windowmaker.org/) featuring a top status bar, a text-based battery gauge, a power settings menu, and adjusted Dock/Clip layout.
 
-本リポジトリ（**WMfork-NEXT**）は、[Window Maker](https://www.windowmaker.org/) をベースに、トップステータスバー、バッテリーのテキストゲージ表示、電源メニュー、Dock / Clip の配置調整を加えたカスタムフォークです。
 
----
+**WMfork-NEXT** は、超軽量な X11 ウィンドウマネージャである **Window Maker** をベースに、現代のノートPCでも単体で快適に普段使いできるように改造した NeXTSTEP 風デスクトップ環境です。
 
-## 主な変更点 / Key Features
 
-* **NeXTSTEP 風トップステータスバー (`src/statusbar.c`, `src/statusbar.h`)**
-  * 画面上端・全幅（高さ 28px、`STATUSBAR_HEIGHT`）にベベル枠付きのステータスバーを追加し、`wScreenInit()` の初期化フローに統合しています。
-* **バッテリー残量＆テキストゲージ表示**
-  * `/sys/class/power_supply/BAT0`（または `BAT1`）から残量（%）と充電状態（`Charging` / `Discharging` など）を取得し、数値とテキストベースのゲージを並べて表示します。
-  * 表示例: `100% [##########]`、` 94% [#########>]`、` 80% [########->]`、` 74% [#######   ]`
-  * バッテリーを搭載していないデスクトップ環境などでは `AC Power` と表示されます。
-* **日時表示**
-  * ステータスバー中央に現在の日時を表示し、タイマーで定期更新します。
-* **Power Settings メニュー**
-  * ステータスバー右端に電源メニュー（`Shut Down` / `Restart` / `Suspend` / `Hibernate` / `Hybrid Sleep`）を配置しました。
-* **Dock / Clip の位置補正 (`src/dock.c`)**
-  * `wDockCreate()` および `wDockRestoreState()` にて、`WM_DOCK` と `WM_CLIP` の Y 座標が `STATUSBAR_HEIGHT`（28px）未満にならないよう補正し、トップバーと重ならないようにしています。
+
+本家 Window Maker の圧倒的な軽さ（デバッグシンボル付きバイナリで約 2.9MB）を維持しつつ、トップステータスバー、バッテリー表示、電源管理、ネットワーク管理（Ethernet / Wi-Fi）を標準で統合しています。
+
+
 
 ---
 
-## ビルド・インストール / Build & Install
 
+
+## 主な特徴（v2.0.0）
+
+* **トップステータスバー**
+  * **左**：バッテリー残量＆充電ゲージ（`/sys/class/power_supply/BAT*` を自動検出。デスクトップ環境では `AC Power` 表示）
+  * **中央**：現在の日時表示
+  * **右**：`Network` メニューおよび `Power Settings` メニュー
+  * Clip やドックアイコンがバーに潜り込まないよう、画面上端のレイアウトオフセットに対応
+
+* **ネットワークメニュー（`Network`）**
+  * `nmcli`（NetworkManager）および `iwctl`（iwd）バックエンドの自動判別・フォールバック構造を採用（現在は `nmcli` を標準サポート）
+  * **Ethernet**：接続中の有線インターフェースを自動検出し、ワンクリックで切断
+  * **Wi-Fi**：周囲のネットワーク一覧表示（電波強度、`[Lock]` マーク、接続中 `*` マーク）、再スキャン、接続中の Wi-Fi 切断に対応
+  * **パスワード入力**：未保存の暗号化 Wi-Fi へ接続する際、Window Maker 標準の入力ダイアログ（`wInputDialog`）を表示
+  * **画面端クランプ**：長いインターフェース名や SSID が並んでもメニューが画面右端からはみ出さないよう位置を自動補正
+* **電源メニュー（`Power Settings`）**
+  * シャットダウン、再起動、サスペンド、ハイバネート、ハイブリッドスリープをトップバーから直接実行可能
+  * 誤操作防止の確認ダイアログ付き
+* **安全テストモード（ドライラン）対応**
+  * 開発・動作確認時に環境変数 `WM_POWER_DRYRUN=1` や `WM_NET_DRYRUN=1` を指定することで、実際の電源操作や回線切断を行わずターミナルに実行予定のコマンドを出力可能
+
+
+
+---
+
+
+
+## 動作要件
+* Linux（X11 環境）
+* Window Maker のビルドに必要な開発ライブラリ一式（`gcc`, `make`, `Xlib`, `Pango`, `Cairo`, `FreeType`, `libpng` 等）
+* ネットワーク管理ツール：`nmcli`（NetworkManager）推奨
+* 電源管理：`systemd`（`systemctl`）
+* テスト起動用（任意）：`Xephyr`
+
+
+
+---
+
+
+
+## ビルドとインストール
 ```bash
+# 1. リポジトリを取得
+https://github.com/takn2010-pixel/WindowMaker-NEXT.git
+cd WindowMaker-NEXT
+
+# 2. ビルド設定の生成（configure が無い場合は先に ./autogen.sh を実行）
 ./configure
+
+# 3. コンパイルとインストール
 make -j$(nproc)
 sudo make install
 sudo ldconfig
+
 ```
+
+
+
+※2回目以降のコード修正時は、`make -C src -j$(nproc)` を使うと差分コンパイルで高速にビルドできます。
+
+
+
+---
+
+
+
+## ログイン画面への登録
+ディスプレイマネージャ（GDM / LightDM / SDDM など）のセッション選択リストに **WMfork-NEXT** を表示させるには、以下の `.desktop` ファイルを作成します。
+
+```bash
+sudo tee /usr/share/xsessions/wmfork-next.desktop > /dev/null <<'EOF'
+[Desktop Entry]
+Name=WMfork-NEXT
+Comment=Window Maker fork with NeXTSTEP-style top status bar
+Exec=/usr/local/bin/wmaker
+TryExec=/usr/local/bin/wmaker
+Type=Application
+DesktopNames=WindowMaker
+EOF
+```
+ログアウト後、ログイン画面のセッション選択メニューから **`WMfork-NEXT`** を選んでログインできます。本家の Window Maker（`wmaker.desktop`）がインストールされていても共存可能です。
+
+---
+
+
+
+## 開発・保守メモ
+ビルド後の中間ファイル（`.o` や `.libs/`、`autom4te.cache/` など）を掃除してディレクトリをスリムに戻したい場合は、以下を実行してください。
+
+
+
+```bash
+make distclean
+rm -rf autom4te.cache
+```
+
+
 
 ----
 
-### 変更・追加したファイル / Modified & Added Files
-* `src/statusbar.c` / `src/statusbar.h` (追加): トップステータスバー、バッテリーゲージ、時計、電源メニュー
-* `src/dock.c` (変更): `wDockCreate()` / `wDockRestoreState()` での `STATUSBAR_HEIGHT` オフセット対応
-* `src/screen.c` (変更): `wScreenInit()` でのステータスバー初期化呼び出し
+
+
+## ロードマップ
+* **v1.x**：NeXTSTEP 風トップステータスバー実装（バッテリー・時計・電源設定メニュー）
+* **v2.0.0（現在）**：ネットワークメニュー統合（Ethernet / Wi-Fi 管理、パスワード入力ダイアログ、画面端クランプ、ログインセッション登録）
+* **v3.0（予定）**：音量コントロール統合（PipeWire / PulseAudio バックエンド自動判別対応）
 
 ----
 
@@ -50,10 +131,7 @@ sudo ldconfig
 
    * 元の GPLv2 全文は COPYING.GPL2、本フォークの GPLv3.0 全文は LICENSE を参照してください。
 
----
-
-（以上が追加分。以下は本家Window Maker通り）
-
+（以上追加分）
 ----
 
 
